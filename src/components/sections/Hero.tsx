@@ -138,7 +138,7 @@ export function Hero() {
         >
           <motion.div
             className="absolute inset-0 bg-cover bg-center"
-            style={{ backgroundImage: `url(${media("bg-hero.jpg")})`, scale: photoScale }}
+            style={{ backgroundImage: `url(${media("bg-hero.webp")})`, scale: photoScale }}
           />
           <motion.div
             className="absolute inset-0"

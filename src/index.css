@@ -90,8 +90,8 @@ html.on .grain::after { opacity: 0.035; }
 
 /* the floor plan is a white PNG used as a mask, tinted with the theme colour */
 .plan-mask {
-  -webkit-mask: url(/media/floorplan.png) center/100% 100% no-repeat;
-  mask: url(/media/floorplan.png) center/100% 100% no-repeat;
+  -webkit-mask: url(/media/floorplan.webp) center/100% 100% no-repeat;
+  mask: url(/media/floorplan.webp) center/100% 100% no-repeat;
 }
 .word-mask {
   -webkit-mask: url(/media/wordmark.png) top center/100% auto no-repeat;

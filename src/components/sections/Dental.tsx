@@ -77,7 +77,7 @@ export function Dental() {
 
   return (
     <section id="dental" ref={ref} className="relative isolate overflow-hidden py-[clamp(84px,10vw,130px)]">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-cover bg-center opacity-[.12] lit:opacity-0" style={{ backgroundImage: `url(${media("bg-dental.jpg")})` }} />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-cover bg-center opacity-[.12] lit:opacity-0" style={{ backgroundImage: `url(${media("bg-dental.webp")})` }} />
       <div className="wrap grid w-full items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1] }}>
           <span className="tag">Dental interiors</span>

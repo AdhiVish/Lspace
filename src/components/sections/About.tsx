@@ -16,7 +16,7 @@ export function About() {
       <motion.div
         aria-hidden
         className="absolute inset-[-12%_0] -z-10 bg-cover bg-center opacity-[.16] lit:opacity-0"
-        style={{ backgroundImage: `url(${media("bg-about.jpg")})`, y: bgY }}
+        style={{ backgroundImage: `url(${media("bg-about.webp")})`, y: bgY }}
       />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,var(--bg),transparent_25%,transparent_75%,var(--bg))]" />
 

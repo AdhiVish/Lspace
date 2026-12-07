@@ -48,7 +48,7 @@ export function Enquire() {
   return (
     <section id="enquire" ref={ref} className="relative isolate border-t border-line">
       <motion.div className="absolute inset-0 -z-10 overflow-hidden" style={{ clipPath: clip }}>
-        <motion.div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${media("bg-a.jpg")})`, scale: photoScale }} />
+        <motion.div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${media("bg-a.webp")})`, scale: photoScale }} />
         <div className="absolute inset-0 bg-[color-mix(in_srgb,var(--bg)_86%,transparent)] lit:bg-[color-mix(in_srgb,var(--bg)_93%,transparent)]" />
       </motion.div>
 
