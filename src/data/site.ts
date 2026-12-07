@@ -28,7 +28,8 @@ export type Space = {
   facts: [string, string][];
   /** which blueprint the "plan to place" scene draws */
   plan: "office" | "home" | "build";
-  planImg: string;
+  /** finished-room photo the blueprint turns into; placeholder frame until set */
+  planImg?: string;
   /**
    * The walkthrough photos, in order. Entries without `img` show a placeholder
    * frame: drop real photos into public/media/ and add img: media("file.jpg").
@@ -50,15 +51,14 @@ export const SPACES: Space[] = [
       ["Handover", "Cleaned, styled and ready to open"],
     ],
     plan: "office",
-    planImg: media("dental-waiting.jpg"),
     shots: [
-      { img: media("space-commercial.jpg"), caption: "Lounge & brand wall", pos: "center 60%" },
-      { img: media("dental-reception.jpg"), caption: "Reception desk" },
-      { img: media("dental-waiting.jpg"), caption: "Waiting area", pos: "center 70%" },
-      { img: media("dental-room.jpg"), caption: "Treatment room", pos: "center 55%" },
-      { img: media("room-05.jpg"), caption: "Ceiling & lighting" },
-      { caption: "Workspace", note: "Photo coming soon" },
-      { caption: "Meeting room", note: "Photo coming soon" },
+      { caption: "Lounge & brand wall" },
+      { caption: "Reception desk" },
+      { caption: "Waiting area" },
+      { caption: "Treatment room" },
+      { caption: "Ceiling & lighting" },
+      { caption: "Workspace" },
+      { caption: "Meeting room" },
     ],
   },
   {
@@ -75,15 +75,14 @@ export const SPACES: Space[] = [
       ["Handover", "Move-in ready"],
     ],
     plan: "home",
-    planImg: media("bg-hero.jpg"),
     shots: [
-      { img: media("bg-hero.jpg"), caption: "Living room" },
-      { img: media("space-residential.jpg"), caption: "Staircase & courtyard" },
-      { img: media("room-02.jpg"), caption: "Modular kitchen" },
-      { img: media("room-03.jpg"), caption: "Wardrobes" },
-      { img: media("bg-a.jpg"), caption: "Lounge corner" },
-      { img: media("room-01.jpg"), caption: "Family room" },
-      { caption: "Bedroom", note: "Photo coming soon" },
+      { caption: "Living room" },
+      { caption: "Staircase & courtyard" },
+      { caption: "Modular kitchen" },
+      { caption: "Wardrobes" },
+      { caption: "Lounge corner" },
+      { caption: "Family room" },
+      { caption: "Bedroom" },
     ],
   },
   {
@@ -100,14 +99,13 @@ export const SPACES: Space[] = [
       ["Handover", "Finished, checked and documented"],
     ],
     plan: "build",
-    planImg: media("space-construction.jpg"),
     shots: [
-      { img: media("space-construction.jpg"), caption: "Front elevation & pathway", pos: "center 60%" },
-      { img: media("room-07.jpg"), caption: "Wall finishing" },
-      { img: media("room-05.jpg"), caption: "Ceiling works" },
-      { caption: "Structure", note: "Photo coming soon" },
-      { caption: "Masonry", note: "Photo coming soon" },
-      { caption: "Handover", note: "Photo coming soon" },
+      { caption: "Front elevation & pathway" },
+      { caption: "Wall finishing" },
+      { caption: "Ceiling works" },
+      { caption: "Structure" },
+      { caption: "Masonry" },
+      { caption: "Handover" },
     ],
   },
 ];

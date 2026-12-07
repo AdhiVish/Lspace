@@ -165,7 +165,17 @@ export function PlanToPlace({ s }: { s: Space }) {
 
             {/* the finished room wipes up through the drawing */}
             <motion.div className="absolute inset-0 overflow-hidden" style={{ clipPath: photoClip }} role="img" aria-label={`Finished ${s.title.toLowerCase()} space`}>
-              <motion.div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${s.planImg})`, scale: photoScale }} />
+              {s.planImg ? (
+                <motion.div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${s.planImg})`, scale: photoScale }} />
+              ) : (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[linear-gradient(135deg,var(--card),color-mix(in_srgb,var(--card)_70%,var(--mut)))] text-mut">
+                  <svg viewBox="0 0 40 48" className="h-12 w-10 opacity-70" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
+                    <path d="M4 46V20a16 16 0 0 1 32 0v26Z" />
+                    <path d="M4 46h32" />
+                  </svg>
+                  <span className="text-xs tracking-[0.22em] uppercase">Photo coming soon</span>
+                </div>
+              )}
             </motion.div>
           </div>
         </div>
