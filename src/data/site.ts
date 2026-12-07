@@ -16,11 +16,108 @@ export const STATS = [
   { n: 10, label: "Cities" },
 ];
 
-export type Space = { slug: string; title: string; text: string; img: string };
+export type SpaceShot = { img?: string; caption: string; note?: string; pos?: string };
+export type Space = {
+  slug: string;
+  title: string;
+  text: string;
+  img: string;
+  /** opening statement on the space page; `{ em }` = pink italic */
+  intro: (string | { em: string })[];
+  /** project-sheet rows (label, value) */
+  facts: [string, string][];
+  /** which blueprint the "plan to place" scene draws */
+  plan: "office" | "home" | "build";
+  planImg: string;
+  /**
+   * The walkthrough photos, in order. Entries without `img` show a placeholder
+   * frame: drop real photos into public/media/ and add img: media("file.jpg").
+   */
+  shots: SpaceShot[];
+};
 export const SPACES: Space[] = [
-  { slug: "commercial", title: "Commercial", text: "Dynamic spaces that inspire productivity and success.", img: media("space-commercial.jpg") },
-  { slug: "residential", title: "Residential", text: "Warm, comfortable homes designed around the way you live.", img: media("space-residential.jpg") },
-  { slug: "construction", title: "Construction", text: "Strong, well-built structures, from foundation to finishing.", img: media("space-construction.jpg") },
+  {
+    slug: "commercial",
+    title: "Commercial",
+    text: "Dynamic spaces that inspire productivity and success.",
+    img: media("space-commercial.jpg"),
+    intro: ["Offices, clinics, shops and cafés built to", { em: "work as hard" }, "as the people inside them. We plan the flow, the light and every finish so the space does its job from the first day."],
+    facts: [
+      ["Typology", "Offices · Clinics · Retail · Cafés"],
+      ["Scope", "Design & build, turnkey"],
+      ["Includes", "Layout · Ceilings · Lighting · Joinery · Furniture"],
+      ["Signage", "Brand walls, reception and wayfinding"],
+      ["Handover", "Cleaned, styled and ready to open"],
+    ],
+    plan: "office",
+    planImg: media("dental-waiting.jpg"),
+    shots: [
+      { img: media("space-commercial.jpg"), caption: "Lounge & brand wall", pos: "center 60%" },
+      { img: media("dental-reception.jpg"), caption: "Reception desk" },
+      { img: media("dental-waiting.jpg"), caption: "Waiting area", pos: "center 70%" },
+      { img: media("dental-room.jpg"), caption: "Treatment room", pos: "center 55%" },
+      { img: media("room-05.jpg"), caption: "Ceiling & lighting" },
+      { caption: "Workspace", note: "Photo coming soon" },
+      { caption: "Meeting room", note: "Photo coming soon" },
+    ],
+  },
+  {
+    slug: "residential",
+    title: "Residential",
+    text: "Warm, comfortable homes designed around the way you live.",
+    img: media("space-residential.jpg"),
+    intro: ["Homes shaped around", { em: "how you live" }, ", not how a catalogue looks. Every room is planned for light, storage and the small rituals of your day."],
+    facts: [
+      ["Typology", "Apartments · Villas · Independent homes"],
+      ["Scope", "Full home interiors, design & build"],
+      ["Includes", "Kitchen · Wardrobes · Ceilings · Lighting · Furniture"],
+      ["Finishes", "Chosen with you, sample by sample"],
+      ["Handover", "Move-in ready"],
+    ],
+    plan: "home",
+    planImg: media("bg-hero.jpg"),
+    shots: [
+      { img: media("bg-hero.jpg"), caption: "Living room" },
+      { img: media("space-residential.jpg"), caption: "Staircase & courtyard" },
+      { img: media("room-02.jpg"), caption: "Modular kitchen" },
+      { img: media("room-03.jpg"), caption: "Wardrobes" },
+      { img: media("bg-a.jpg"), caption: "Lounge corner" },
+      { img: media("room-01.jpg"), caption: "Family room" },
+      { caption: "Bedroom", note: "Photo coming soon" },
+    ],
+  },
+  {
+    slug: "construction",
+    title: "Construction",
+    text: "Strong, well-built structures, from foundation to finishing.",
+    img: media("space-construction.jpg"),
+    intro: ["From the first column to the last coat of paint, we build", { em: "strong and straight" }, ", with one team answerable for the whole job."],
+    facts: [
+      ["Typology", "Homes · Commercial buildings · Renovations"],
+      ["Scope", "Civil works, structure to finishing"],
+      ["Includes", "Foundation · Structure · Masonry · Plastering · Painting"],
+      ["Site", "Supervised, with regular progress updates"],
+      ["Handover", "Finished, checked and documented"],
+    ],
+    plan: "build",
+    planImg: media("space-construction.jpg"),
+    shots: [
+      { img: media("space-construction.jpg"), caption: "Front elevation & pathway", pos: "center 60%" },
+      { img: media("room-07.jpg"), caption: "Wall finishing" },
+      { img: media("room-05.jpg"), caption: "Ceiling works" },
+      { caption: "Structure", note: "Photo coming soon" },
+      { caption: "Masonry", note: "Photo coming soon" },
+      { caption: "Handover", note: "Photo coming soon" },
+    ],
+  },
+];
+
+/** Steps on every space page. */
+export const BUILD_STEPS = [
+  { t: "Brief & site visit", d: "We walk the space with you and listen first." },
+  { t: "Design & 3D", d: "Layouts, materials and lighting you can see before we build." },
+  { t: "Build & finish", d: "Our own team on site, from civil work to the last fitting." },
+  { t: "Handover", d: "Cleaned, checked and ready for you to move in." },
 ];
 
 export const DENTAL = [
